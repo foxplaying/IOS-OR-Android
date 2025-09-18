@@ -1,0 +1,23 @@
+<html>
+<script>
+var scriptElement = document.createElement('script');
+scriptElement.src = '//open.mobile.qq.com/sdk/qqapi.js';
+document.head.appendChild(scriptElement);
+
+scriptElement.onload = function () {
+    mqq.device.isMobileQQ(function(result) {
+        if (result === true) {
+            if (mqq.platform === "browser") {
+                alert("你个电脑凑什么热闹");
+            } else if (mqq.platform === "AndroidQQ") {
+                alert("你是安卓人");
+            } else if (mqq.platform === "iPhoneQQ" || mqq.platform === "iPadQQ") {
+                alert("你是苹果人");
+            } else {
+                alert("未知设备: " + mqq.platform);
+            }
+        }
+    });
+};
+</script>
+</html>
