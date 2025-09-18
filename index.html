@@ -1,24 +1,49 @@
 <html>
-<head></head>
-<script>
-var scriptElement = document.createElement('script');
-scriptElement.src = '//open.mobile.qq.com/sdk/qqapi.js';
-document.head.appendChild(scriptElement);
-
-scriptElement.onload = function () {
-    mqq.device.isMobileQQ(function(result) {
-        if (result === true) {
-            if (mqq.platform === "browser") {
-                alert("你个电脑凑什么热闹");
-            } else if (mqq.platform === "AndroidQQ") {
-                alert("你是安卓人");
-            } else if (mqq.platform === "iPhoneQQ" || mqq.platform === "iPadQQ") {
-                alert("你是苹果人");
-            } else {
-                alert("未知设备: " + mqq.platform);
-            }
+<head>
+    <meta charset="utf-8">
+    <title>QQ 平台检测</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 100px;
         }
-    });
-};
-</script>
+        #result {
+            font-size: 24px;
+            color: #333;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>欢迎访问</h1>
+    <p>正在检测你使用的 QQ 平台...</p>
+    <div id="result"></div>
+
+    <script>
+        var scriptElement = document.createElement('script');
+        scriptElement.src = '//open.mobile.qq.com/sdk/qqapi.js';
+        document.head.appendChild(scriptElement);
+
+        scriptElement.onload = function () {
+            mqq.device.isMobileQQ(function(result) {
+                if (result === true) {
+                    var text = "";
+                    if (mqq.platform === "browser") {
+                        text = "你个电脑凑什么热闹";
+                    } else if (mqq.platform === "AndroidQQ") {
+                        text = "你是安卓人";
+                    } else if (mqq.platform === "iPhoneQQ" || mqq.platform === "iPadQQ") {
+                        text = "你是苹果人";
+                    } else {
+                        text = "未知设备: " + mqq.platform;
+                    }
+                    document.getElementById("result").innerText = text;
+                } else {
+                    document.getElementById("result").innerText = "当前不是在 QQ 内置浏览器打开";
+                }
+            });
+        };
+    </script>
+</body>
 </html>
